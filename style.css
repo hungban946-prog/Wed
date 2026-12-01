@@ -1,0 +1,99 @@
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg1:#1b1238;--bg2:#4a2a63;--pink:#f4a6c8;--cream:#fff1e0;--ink:#4b2e4f}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;height:100%;background:linear-gradient(#1b1238,#4a2a63 70%,#7a3f72);color:var(--cream);font-family:Lora,Georgia,serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#stars{position:fixed;inset:0;pointer-events:none}
+#stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s infinite ease-in-out}
+@keyframes tw{50%{opacity:.2;transform:scale(.6)}}
+.moon{position:fixed;top:9%;right:12%;width:46px;height:46px;border-radius:50%;box-shadow:-12px 6px 0 0 #f7dc9a;transform:rotate(-20deg)}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;opacity:0;pointer-events:none;transition:opacity .9s}
+.scene.on{opacity:1;pointer-events:auto}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;margin:0;line-height:1.25}
+h1{font-size:clamp(28px,8vw,40px)}
+em{color:var(--pink)}
+.btn{border:0;border-radius:99px;padding:14px 28px;font:600 15px Lora,serif;background:linear-gradient(#f7a8cc,#e58ab6);color:#4b1f45;box-shadow:0 6px 20px #0006;cursor:pointer}
+.ticket{width:min(300px,86vw);background:#fff1e0;color:var(--ink);border-radius:14px;padding:16px 18px;text-align:left;transform:rotate(-3deg);box-shadow:0 10px 30px #0007;position:relative}
+.ticket small{font-size:9px;letter-spacing:.14em;opacity:.7}
+.ticket b{display:block;font:italic 500 24px 'Playfair Display',serif;margin:6px 0}
+.ticket div{display:flex;justify-content:space-between;font-size:11px}
+.ticket .h{position:absolute;right:16px;top:10px;font-size:20px;color:#e0709f}
+.ticket{cursor:pointer}
+.stamp{position:absolute;left:50%;top:50%;margin:-26px 0 0 -62px;width:124px;padding:6px 8px;border:3px solid #d6336c;color:#d6336c;border-radius:8px;font:700 15px Lora,serif;letter-spacing:.08em;text-align:center;opacity:0;transform:scale(3) rotate(-18deg);pointer-events:none;mix-blend-mode:multiply}
+.ticket .stamp small{display:block;font-size:8px;letter-spacing:.1em;opacity:1}
+.stamped .stamp{animation:stp .4s cubic-bezier(.2,1.6,.4,1) .15s forwards}
+.stamped{animation:shk .3s .5s}
+@keyframes stp{to{opacity:.9;transform:scale(1) rotate(-14deg)}}
+@keyframes shk{25%{transform:rotate(-3deg) translateY(4px)}50%{transform:rotate(-3deg) translateY(-2px)}}
+.train{width:min(300px,80vw)}
+#s1 .train{position:absolute;top:34%;width:260px;left:0;animation:go 7s linear forwards}
+@keyframes go{from{transform:translateX(-280px)}to{transform:translateX(calc(100vw + 40px))}}
+#rail{position:absolute;top:calc(34% + 92px);left:0;right:0;height:2px;background:#ffffff40}
+.line{position:absolute;bottom:20%;left:0;right:0;padding:0 28px;font-style:italic;opacity:0;transition:opacity 1.2s}
+.line.on{opacity:1}
+.card{width:min(340px,90vw);max-height:88%;overflow:auto;background:var(--cream);color:var(--ink);border-radius:16px;padding:18px;text-align:left;box-shadow:0 16px 40px #000a;font-size:13.5px;line-height:1.6}
+.card img{float:right;width:112px;margin:0 0 8px 12px;border:5px solid #fff;border-radius:4px;transform:rotate(3deg);box-shadow:0 4px 12px #0004}
+.card h3{margin:0 0 6px;font:italic 500 20px 'Playfair Display',serif;color:#6c3a6e}
+.card p{margin:0 0 9px}
+.sign{text-align:right;font:600 22px 'Dancing Script',cursive;color:#8a3d78}
+.cake{width:min(230px,60vw);cursor:pointer}
+.fl{transform-origin:50% 100%;animation:fl .5s infinite alternate}
+@keyframes fl{to{transform:scale(1.15,.9)}}
+.out .fl{display:none}
+.shoot{position:fixed;width:2px;height:60px;background:linear-gradient(#fff,#fff0);top:-70px;pointer-events:none;animation:sh 1.8s linear forwards}
+@keyframes sh{to{transform:translate(-120px,115vh)}}
+#s4{justify-content:flex-end;padding-bottom:7%}
+.pol{position:absolute;width:38vw;max-width:170px;background:#fff;padding:6px 6px 22px;box-shadow:0 8px 20px #0008;border-radius:3px;top:-60vh;transition:top 1.4s cubic-bezier(.3,1.3,.5,1),transform 1.4s;cursor:pointer}
+.pol img{width:100%;height:150px;object-fit:cover;display:block}
+#s4.on .pol{top:var(--t)}
+#lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:9;padding:20px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:86vh;border:8px solid var(--cream);border-radius:6px}
+.hint{font-size:12px;opacity:.7}
+#fx{position:fixed;inset:0;z-index:5;pointer-events:none}
+.scene{transform:scale(.96);filter:blur(8px);transition:opacity .9s,transform .9s,filter .9s}
+.scene.on{transform:none;filter:none}
+.scene h1 em,#s4 h2 em{background:linear-gradient(90deg,#f4a6c8,#fff,#f4a6c8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shm 3s linear infinite}
+@keyframes shm{to{background-position:-200% 0}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.ticket::after{content:'';position:absolute;inset:0;border-radius:14px;background:linear-gradient(115deg,transparent 30%,#fffc 48%,#ffc2e8cc 52%,transparent 70%);background-size:250% 100%;animation:sh2 3.2s infinite;mix-blend-mode:soft-light;pointer-events:none}
+@keyframes sh2{from{background-position:120% 0}to{background-position:-60% 0}}
+.hill{position:absolute;bottom:0;left:-50%;width:200%;border-radius:50% 50% 0 0}
+.h1{height:24%;background:#2b1a52;animation:sw 11s ease-in-out infinite alternate}
+.h2{height:17%;background:#1a1038;animation:sw 7s ease-in-out infinite alternate-reverse}
+@keyframes sw{to{transform:translateX(8%)}}
+.fl{filter:drop-shadow(0 0 7px #ffb347)}
+.cake{filter:drop-shadow(0 0 26px #ff8fb855)}
+/* ===== HIỆU ỨNG THÊM ===== */
+.btn{position:relative;overflow:hidden;animation:pls 2.2s ease-in-out infinite}
+@keyframes pls{50%{transform:scale(1.05);box-shadow:0 6px 20px #0006,0 0 26px #f4a6c8aa}}
+.rip{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#fff9;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(7);opacity:0}}
+.moon{animation:mg 4s ease-in-out infinite alternate}
+@keyframes mg{from{filter:drop-shadow(0 0 6px #f7dc9a88)}to{filter:drop-shadow(0 0 22px #f7dc9add)}}
+.ff{position:fixed;width:5px;height:5px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px 3px #ffd27a99;pointer-events:none;z-index:1;animation:ffm var(--d) ease-in-out infinite alternate}
+@keyframes ffm{to{transform:translate(var(--x),var(--y));opacity:.25}}
+.bl{position:fixed;bottom:-90px;width:34px;height:44px;border-radius:50% 50% 48% 48%;background:var(--c);box-shadow:inset -6px -6px 10px #0002,inset 5px 5px 8px #fff5;pointer-events:none;z-index:2;animation:bup var(--d) ease-in forwards}
+.bl::after{content:'';position:absolute;left:50%;top:100%;width:1px;height:34px;background:#fff7}
+@keyframes bup{to{transform:translate(var(--x),-125vh) rotate(var(--r))}}
+.smk{position:fixed;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#ffffff66;filter:blur(4px);pointer-events:none;z-index:4;animation:smk 2.2s ease-out forwards}
+@keyframes smk{to{transform:translate(var(--x),-110px) scale(3.5);opacity:0}}
+.pol{transition:top 1.4s cubic-bezier(.3,1.3,.5,1),transform 1.4s,scale .25s}
+#s4.on .pol{animation:pb 4s 1.6s ease-in-out infinite}
+#s4.on .pol:nth-of-type(2n){animation-duration:5s}
+@keyframes pb{50%{translate:0 -7px}}
+.pol:hover{scale:1.07;z-index:3}
+#lb.on img{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.5) rotate(-8deg);opacity:0}}
+.cake{transition:transform .3s}.cake:active{transform:scale(.96)}
+
+/* ===== TÀU ĐẸP ===== */
+.train{overflow:visible;filter:drop-shadow(0 6px 10px #0006)}
+.wh{transform-box:fill-box;transform-origin:center;animation:spn .7s linear infinite}
+@keyframes spn{to{transform:rotate(360deg)}}
+.tb{animation:bob .3s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-1.2px)}}
+
+/* ===== BÁNH MỚI ===== */
+.cake{width:min(270px,72vw);overflow:visible;filter:drop-shadow(0 10px 18px #0006) drop-shadow(0 0 28px #ff8fb866)}
+.fl{transform-box:fill-box;transform-origin:50% 100%;filter:drop-shadow(0 0 6px #ffb347)}
+.spk{transform-box:fill-box;transform-origin:center;animation:tw 2s infinite ease-in-out}
